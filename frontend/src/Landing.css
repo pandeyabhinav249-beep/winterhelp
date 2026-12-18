@@ -1,0 +1,45 @@
+.lp .sky { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, #0a1530 0%, #14284f 55%, #274a73 100%); }
+.lp .snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.lp .snow i { position: absolute; top: -10px; background: #fff; border-radius: 50%; animation: lp-fall linear infinite; }
+@keyframes lp-fall { to { transform: translate(30px, 105vh); } }
+
+.lp .nav { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; }
+.lp .nav .logo { font-size: 1.4rem; font-weight: 700; }
+.lp .hero { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; max-width: 1120px; margin: 0 auto; padding: 40px 40px 90px; }
+.lp .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.05; }
+.lp .hero p { color: #c8d8ea; font-size: 1.1rem; max-width: 46ch; margin: 18px 0 28px; }
+.lp .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.lp .btn-amber { background: var(--amber); color: var(--night); border: 0; padding: 13px 22px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+.lp .btn-amber:hover { background: #ffb85c; }
+.lp .btn-line { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.55); padding: 12px 22px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+.lp .btn-line:hover { background: rgba(255,255,255,.12); }
+.lp .scene { width: 100%; height: auto; display: block; }
+
+.lp .strip { background: #fff; border-bottom: 1px solid var(--ice); }
+.lp .strip-in { max-width: 1040px; margin: 0 auto; padding: 22px 24px; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+.lp .strip-in b { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 2.4rem; line-height: 1; color: var(--night); }
+.lp .strip-in span { color: var(--muted); font-size: 14px; }
+
+.lp .how { max-width: 1040px; margin: 0 auto; padding: 64px 24px 8px; }
+.lp .how h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 26px; max-width: 24ch; }
+.lp .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.lp .step { background: #fff; border: 1px solid var(--ice); border-radius: 12px; padding: 22px; }
+.lp .step i { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--amber); color: var(--night); font-style: normal; font-weight: 700; margin-bottom: 12px; }
+.lp .step h3, .lp .rolecard h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.lp .step p, .lp .rolecard p { margin: 0; color: var(--muted); }
+.lp .rolecard { text-align: left; background: var(--night); color: #fff; border: 0; border-radius: 12px; padding: 22px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; border-bottom: 4px solid var(--amber); }
+.lp .rolecard p { color: #b9c9de; }
+.lp .rolecard span { margin-top: 14px; color: #ffd08a; font-weight: 600; }
+.lp .rolecard:hover { background: var(--deep); }
+.lp .foot { text-align: center; color: var(--muted); padding: 60px 20px 40px; font-size: 14px; }
+
+.lp .authpage { position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: linear-gradient(180deg, #0a1530 0%, #14284f 55%, #274a73 100%); }
+.lp .authcard { position: relative; z-index: 1; width: 100%; max-width: 440px; background: #fff; border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 14px; }
+.lp .authcard h2 { font-size: 1.8rem; }
+.lp .back { color: var(--muted); cursor: pointer; font-size: 14px; text-decoration: underline; }
+
+@media (max-width: 800px) {
+  .lp .hero { grid-template-columns: 1fr; padding: 20px 24px 60px; }
+  .lp .nav { padding: 16px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .lp .snow { display: none; } }
