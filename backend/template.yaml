@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: WinterHelp Secret Santa API
+
+Parameters:
+  DdbEndpoint:
+    Type: String
+    Default: http://ddb:8000
+
+Globals:
+  Function:
+    Timeout: 30
+    Runtime: nodejs22.x
+    Environment:
+      Variables:
+        DDB_ENDPOINT: !Ref DdbEndpoint
+
+Resources:
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.handler
+      MemorySize: 256
+      Events:
+        Any:
+          Type: Api
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
