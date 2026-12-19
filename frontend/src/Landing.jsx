@@ -3,65 +3,65 @@ import { api } from './api'
 import './Landing.css'
 
 const ROLES = [
-  { v: 'donor', t: 'Donor', d: 'Give clothes, blankets or food' },
-  { v: 'ngo', t: 'NGO', d: 'Post what your people need' },
-  { v: 'volunteer', t: 'Volunteer', d: 'Pick up and deliver donations' },
+  { v: 'donor', t: 'Secret Santa', d: 'Sponsor a gift for a family you will never meet.', c: 'red' },
+  { v: 'ngo', t: 'NGO', d: 'Post winter wishes for the families you serve.', c: 'green' },
+  { v: 'volunteer', t: "Santa's helper", d: 'Pick up gifts and carry them to the door.', c: 'gold' },
 ]
 
 function Snow() {
   const flakes = useMemo(
     () =>
-      Array.from({ length: 45 }, (_, i) => ({
+      Array.from({ length: 40 }, (_, i) => ({
         id: i,
         left: Math.random() * 100,
         size: 2 + Math.random() * 4,
-        dur: 8 + Math.random() * 10,
+        dur: 9 + Math.random() * 10,
         delay: -Math.random() * 15,
-        op: 0.35 + Math.random() * 0.5,
+        op: 0.3 + Math.random() * 0.5,
       })),
     []
   )
   return (
     <div className="snow" aria-hidden="true">
       {flakes.map((f) => (
-        <i
-          key={f.id}
-          style={{ left: f.left + '%', width: f.size, height: f.size, opacity: f.op, animationDuration: f.dur + 's', animationDelay: f.delay + 's' }}
-        />
+        <i key={f.id} style={{ left: f.left + '%', width: f.size, height: f.size, opacity: f.op, animationDuration: f.dur + 's', animationDelay: f.delay + 's' }} />
       ))}
     </div>
   )
 }
 
-function Scene() {
+function GiftIcon() {
   return (
-    <svg viewBox="0 0 640 360" className="scene" role="img" aria-label="A snowy cabin with a lit window">
-      <defs>
-        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#ffc46b" stopOpacity="0.85" />
-          <stop offset="1" stopColor="#ffc46b" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <circle cx="545" cy="68" r="26" fill="#fdf3d6" />
-      <path d="M0 250 Q120 170 260 235 T520 220 T640 240 V360 H0Z" fill="#1b3358" />
-      <g fill="#12304a">
-        <polygon points="40,290 72,215 104,290" />
-        <polygon points="50,255 72,190 94,255" />
-        <polygon points="110,295 135,235 160,295" />
-        <polygon points="470,290 505,210 540,290" />
-        <polygon points="482,252 505,188 528,252" />
-        <polygon points="550,295 580,225 610,295" />
-      </g>
-      <circle cx="335" cy="255" r="85" fill="url(#glow)" />
-      <rect x="270" y="215" width="130" height="78" fill="#2b3a5c" />
-      <polygon points="255,220 335,160 415,220" fill="#dfeaf5" />
-      <polygon points="268,220 335,172 402,220" fill="#2b3a5c" />
-      <rect x="318" y="236" width="36" height="32" rx="3" fill="#ffc46b" />
-      <path d="M336 236V268M318 252H354" stroke="#8a5a10" strokeWidth="2" />
-      <rect x="366" y="248" width="22" height="45" rx="2" fill="#1a2440" />
-      <rect x="290" y="236" width="14" height="14" rx="2" fill="#ffc46b" opacity="0.5" />
-      <path d="M0 292 Q160 255 330 288 T640 275 V360 H0Z" fill="#eaf3fb" />
-      <path d="M0 330 Q200 300 400 328 T640 318 V360 H0Z" fill="#d3e2ef" />
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="9" width="18" height="12" rx="2" fill="#b4232f" />
+      <rect x="10.5" y="9" width="3" height="12" fill="#f2b84b" />
+      <rect x="2" y="6" width="20" height="4" rx="1.5" fill="#d12f3c" />
+      <path d="M12 6c-1-3-5-3.5-5-1.2C7 6 9 6 12 6zm0 0c1-3 5-3.5 5-1.2C17 6 15 6 12 6z" fill="#f2b84b" />
+    </svg>
+  )
+}
+
+function Gift({ x, y, w, h, body, rib }) {
+  const cx = x + w / 2
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx="5" fill={body} />
+      <rect x={cx - 7} y={y} width="14" height={h} fill={rib} />
+      <rect x={x} y={y + h / 2 - 6} width={w} height="12" fill={rib} opacity="0.92" />
+      <ellipse cx={cx - 12} cy={y - 5} rx="14" ry="8" fill={rib} transform={`rotate(-22 ${cx - 12} ${y - 5})`} />
+      <ellipse cx={cx + 12} cy={y - 5} rx="14" ry="8" fill={rib} transform={`rotate(22 ${cx + 12} ${y - 5})`} />
+      <circle cx={cx} cy={y - 2} r="6" fill={rib} />
+    </g>
+  )
+}
+
+function Gifts() {
+  return (
+    <svg viewBox="0 0 360 120" className="gifts" role="img" aria-label="Wrapped gifts in the snow">
+      <ellipse cx="180" cy="112" rx="170" ry="7" fill="rgba(255,255,255,.18)" />
+      <Gift x={30} y={62} w={96} h={46} body="#1f5d4a" rib="#f2b84b" />
+      <Gift x={140} y={30} w={84} h={78} body="#b4232f" rib="#fff1cf" />
+      <Gift x={238} y={70} w={92} h={38} body="#e9b44c" rib="#b4232f" />
     </svg>
   )
 }
@@ -84,8 +84,8 @@ function AuthCard({ mode, setMode, role, setRole, onLogin, onBack }) {
       <Snow />
       <form className="authcard" onSubmit={submit}>
         <a className="back" onClick={onBack}>Back to home</a>
-        <h2>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h2>
-        <p className="hint">{mode === 'login' ? 'Log in to manage your donations.' : 'Choose how you want to help this winter.'}</p>
+        <h2>{mode === 'login' ? 'Welcome back' : 'Join Secret Santa'}</h2>
+        <p className="hint">{mode === 'login' ? 'Log in to see your gifts and wishes.' : "Choose your part in making someone's winter warmer."}</p>
         {mode === 'register' && (
           <>
             <div className="roles">
@@ -100,6 +100,7 @@ function AuthCard({ mode, setMode, role, setRole, onLogin, onBack }) {
               <span>{role === 'ngo' ? 'Organisation name' : 'Your name'}</span>
               <input value={f.name} onChange={set('name')} required />
             </label>
+            {role === 'donor' && <p className="hint">Your name is never shown to the family you help.</p>}
           </>
         )}
         <label className="field">
@@ -113,9 +114,9 @@ function AuthCard({ mode, setMode, role, setRole, onLogin, onBack }) {
         {err && <p className="err">{err}</p>}
         <button className="primary">{mode === 'login' ? 'Log in' : 'Create account'}</button>
         <p className="switch">
-          {mode === 'login' ? 'New to WinterHelp?' : 'Already registered?'}{' '}
+          {mode === 'login' ? 'New here?' : 'Already registered?'}{' '}
           <a onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setErr('') }}>
-            {mode === 'login' ? 'Create an account' : 'Log in'}
+            {mode === 'login' ? 'Join as a Secret Santa' : 'Log in'}
           </a>
         </p>
       </form>
@@ -127,15 +128,17 @@ export default function Landing({ onLogin }) {
   const [view, setView] = useState('home')
   const [mode, setMode] = useState('login')
   const [role, setRole] = useState('donor')
-  const [counts, setCounts] = useState({ total: 0, delivered: 0, ngos: 0 })
+  const [counts, setCounts] = useState({ wishes: 0, delivered: 0, ngos: 0 })
   useEffect(() => {
-    Promise.all([api.getAll('donations'), api.getAll('users')]).then(([d, u]) =>
-      setCounts({
-        total: d.length,
-        delivered: d.filter((x) => x.status === 'Delivered').length,
-        ngos: u.filter((x) => x.role === 'ngo').length,
-      })
-    )
+    Promise.all([api.getAll('wishes'), api.getAll('users')])
+      .then(([w, u]) =>
+        setCounts({
+          wishes: w.length,
+          delivered: w.filter((x) => x.status === 'Delivered').length,
+          ngos: u.filter((x) => x.role === 'ngo').length,
+        })
+      )
+      .catch(() => {})
   }, [])
   const open = (m, r) => { setMode(m); if (r) setRole(r); setView('auth'); window.scrollTo(0, 0) }
 
@@ -148,59 +151,85 @@ export default function Landing({ onLogin }) {
 
   return (
     <div className="lp">
-      <div className="sky">
+      <header className="sky">
         <Snow />
-        <nav className="nav">
-          <div className="logo">WinterHelp</div>
-          <button className="btn-line" onClick={() => open('login')}>Log in</button>
-        </nav>
-        <div className="hero">
-          <div>
-            <h1>No one should spend winter in the cold.</h1>
-            <p>
-              WinterHelp connects people with spare blankets, jackets and meals to NGOs that know who needs them,
-              and to volunteers who carry them there.
-            </p>
-            <div className="cta">
-              <button className="btn-amber" onClick={() => open('register', 'donor')}>Donate something</button>
-              <button className="btn-line" onClick={() => open('register', 'ngo')}>Register your NGO</button>
+        <div className="wrap">
+          <nav className="nav">
+            <div className="brand"><GiftIcon /><span>Secret Santa</span></div>
+            <button className="btn-line" onClick={() => open('login')}>Log in</button>
+          </nav>
+          <div className="hero">
+            <div className="copy">
+              <h1>Be a stranger's Santa this winter.</h1>
+              <p>
+                Sponsor a warm gift for a family you will never meet. They will never know your name.
+                You will know it reached them.
+              </p>
+              <div className="cta">
+                <button className="btn-red" onClick={() => open('register', 'donor')}>Open a mystery wish</button>
+                <button className="btn-line" onClick={() => open('register', 'ngo')}>I run an NGO</button>
+              </div>
+            </div>
+            <div className="stage">
+              <div className="tag">
+                <div className="tag-top">
+                  <h3>Winter Wish #WH102</h3>
+                  <span className="eg">Example</span>
+                </div>
+                <p className="who">A family needs some warmth this winter.</p>
+                <ul>
+                  <li>1 warm blanket</li>
+                  <li>2 sweaters</li>
+                  <li>1 pair of socks</li>
+                </ul>
+                <div className="price"><span>Estimated gift</span><b>₹1,200</b></div>
+                <div className="tagbtn">Become their Secret Santa</div>
+              </div>
+              <Gifts />
             </div>
           </div>
-          <Scene />
         </div>
-      </div>
+      </header>
+      <div className="candy" aria-hidden="true" />
 
-      <div className="strip">
-        <div className="strip-in">
-          <div><b>{counts.total}</b><span>donations listed</span></div>
-          <div><b>{counts.delivered}</b><span>delivered</span></div>
+      <section className="strip">
+        <div className="wrap strip-in">
+          <div><b>{counts.wishes}</b><span>winter wishes posted</span></div>
+          <div><b>{counts.delivered}</b><span>gifts delivered</span></div>
           <div><b>{counts.ngos}</b><span>NGOs on board</span></div>
         </div>
-      </div>
+      </section>
 
-      <section className="how">
-        <h2>From your cupboard to someone who needs it</h2>
-        <div className="steps">
-          <div className="step"><i>1</i><h3>Donor lists an item</h3><p>Add a blanket, jacket or meal with your city. It appears for NGOs straight away.</p></div>
-          <div className="step"><i>2</i><h3>NGO accepts it</h3><p>NGOs post what they need and accept the donations that match.</p></div>
-          <div className="step"><i>3</i><h3>Volunteer delivers</h3><p>A volunteer picks it up and updates the status until it is delivered.</p></div>
+      <section className="block">
+        <div className="wrap">
+          <h2>How a gift travels</h2>
+          <div className="grid four">
+            <div className="step"><i>1</i><h3>An NGO posts a wish</h3><p>A family's winter needs, turned into a gift list with a budget.</p></div>
+            <div className="step"><i>2</i><h3>You open a mystery wish</h3><p>You see the need and the budget, never the family's identity.</p></div>
+            <div className="step"><i>3</i><h3>The gift is delivered</h3><p>The NGO prepares it and a helper carries it to the door.</p></div>
+            <div className="step"><i>4</i><h3>You get the message</h3><p>"Your Secret Santa has made someone's winter warmer."</p></div>
+          </div>
         </div>
       </section>
 
-      <section className="how">
-        <h2>Pick how you want to help</h2>
-        <div className="steps">
-          {ROLES.map((r) => (
-            <button key={r.v} className="rolecard" onClick={() => open('register', r.v)}>
-              <h3>{r.t}</h3>
-              <p>{r.d}</p>
-              <span>Register as {r.t.toLowerCase()}</span>
-            </button>
-          ))}
+      <section className="block">
+        <div className="wrap">
+          <h2>Choose your part</h2>
+          <div className="grid three">
+            {ROLES.map((r) => (
+              <button key={r.v} className={'rolecard ' + r.c} onClick={() => open('register', r.v)}>
+                <h3>{r.t}</h3>
+                <p>{r.d}</p>
+                <span>Join as {r.t}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
-      <footer className="foot">WinterHelp, built for WeMakeDevs Winter Hacks 2026 with AWS.</footer>
+      <footer className="foot">
+        <div className="wrap">Secret Santa: Spread the Warmth. Built for WeMakeDevs Winter Hacks 2026 with AWS.</div>
+      </footer>
     </div>
   )
 }

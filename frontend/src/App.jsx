@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react'
 import { api } from './api'
 import './App.css'
 import Landing from './Landing'
+import NgoWishes from './NgoWishes'
+import SantaWishes from './SantaWishes'
+import SantaHelper from './SantaHelper'
+import AdminSanta from './AdminSanta'
 
 const CATEGORIES = ['Blankets', 'Jackets', 'Sweaters', 'Shoes', 'Food', 'Other']
 const ROLES = [
@@ -10,9 +14,9 @@ const ROLES = [
   { v: 'volunteer', t: 'Volunteer', d: 'Pick up and deliver donations' },
 ]
 const SUBTITLE = {
-  donor: 'Add what you can spare and follow it until it reaches someone.',
-  ngo: 'Post your needs and accept donations that match.',
-  volunteer: 'Pick up accepted donations and update their status.',
+  donor: 'Open a mystery wish, sponsor a gift and follow it until it reaches a family.',
+  ngo: 'Post a winter wish for a family and mark the gift ready once it is sponsored.',
+  volunteer: 'Pick up ready gifts and update their status until they are delivered.',
   admin: 'Everything happening on WinterHelp, in one place.',
 }
 
@@ -295,13 +299,13 @@ export default function App() {
   const login = (u) => { localStorage.setItem('wh_user', JSON.stringify(u)); setUser(u) }
   const logout = () => { localStorage.removeItem('wh_user'); setUser(null) }
   if (!user) return <Landing onLogin={login} />
-  const View = { donor: Donor, ngo: Ngo, volunteer: Volunteer, admin: Admin }[user.role]
+  const View = { donor: SantaWishes, ngo: NgoWishes, volunteer: SantaHelper, admin: AdminSanta }[user.role]
   return (
     <div className="app">
       <header>
-        <div className="logo">WinterHelp</div>
+        <div className="logo">Secret Santa</div>
         <div className="who">
-          <span className="chip">{user.role}</span>
+          <span className="chip">{{ donor: 'Secret Santa', ngo: 'NGO', volunteer: "Santa's helper", admin: 'Admin' }[user.role]}</span>
           <span>{user.name}</span>
           <button className="ghost" onClick={logout}>Log out</button>
         </div>
